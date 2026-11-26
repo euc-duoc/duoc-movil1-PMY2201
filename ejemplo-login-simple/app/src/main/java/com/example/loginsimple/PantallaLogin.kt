@@ -17,15 +17,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.CircularProgressIndicator
 
 @Composable
 fun PantallaLogin(
-    alIntentarIngreso: (String, String) -> Boolean,
+    alIntentarIngreso: (String, String) -> Unit,
+    validando: Boolean,
+    errorCredenciales: String?,
+    alEditar: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var usuario by remember { mutableStateOf("") }
     var contrasena by remember { mutableStateOf("") }
-    var mensajeError by remember { mutableStateOf<String?>(null) }
+    var errorCampos by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = modifier.fillMaxSize().padding(24.dp),
@@ -38,41 +42,49 @@ fun PantallaLogin(
             value = usuario,
             onValueChange = {
                 usuario = it
-                mensajeError = null
+                errorCampos = null
+                alEditar()
             },
             label = { Text("Usuario") },
-            singleLine = true
+            singleLine = true,
+            enabled = !validando
         )
 
         OutlinedTextField(
             value = contrasena,
             onValueChange = {
                 contrasena = it
-                mensajeError = null
+                errorCampos = null
+                alEditar()
             },
             label = { Text("Contraseña") },
             singleLine = true,
-            visualTransformation = PasswordVisualTransformation()
+            visualTransformation = PasswordVisualTransformation(),
+            enabled = !validando
         )
 
-        mensajeError?.let { mensaje ->
+        (errorCampos ?: errorCredenciales)?.let { mensaje ->
             Text(mensaje, color = MaterialTheme.colorScheme.error)
         }
 
-        Button(onClick = {
-            val nombreUsuario = usuario.trim()
+        if (validando) {
+            CircularProgressIndicator()
+            Text("Validando credenciales…")
+        }
 
-            mensajeError = when {
-                nombreUsuario.isBlank() || contrasena.isBlank() ->
-                    "Completa ambos campos."
+        Button(
+            enabled = !validando,
+            onClick = {
+                val nombreUsuario = usuario.trim()
 
-                alIntentarIngreso(nombreUsuario, contrasena) ->
-                    null
-
-                else ->
-                    "Usuario o contraseña incorrectos."
+                if (nombreUsuario.isBlank() || contrasena.isBlank()) {
+                    errorCampos = "Completa ambos campos."
+                } else {
+                    errorCampos = null
+                    alIntentarIngreso(nombreUsuario, contrasena)
+                }
             }
-        }) {
+        ) {
             Text("Ingresar")
         }
     }
