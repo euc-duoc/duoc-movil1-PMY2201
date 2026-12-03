@@ -1,5 +1,6 @@
-package com.example.loginsimple
+package com.example.loginsimple.view
 
+import android.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -54,7 +55,7 @@ fun PantallaBienvenida(
                                 leadingIcon = {
                                     Icon(
                                         painter = painterResource(
-                                            android.R.drawable.ic_menu_revert
+                                            R.drawable.ic_menu_revert
                                         ),
                                         contentDescription = null
                                     )

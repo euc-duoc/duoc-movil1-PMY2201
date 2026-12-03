@@ -1,9 +1,10 @@
-package com.example.loginsimple
+package com.example.loginsimple.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.loginsimple.model.repository.UsuarioRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -15,10 +16,9 @@ data class EstadoLogin(
     val errorCredenciales: String? = null
 )
 
-class LoginViewModel : ViewModel() {
-
-    private val validador = ValidadorLogin()
-
+class LoginViewModel(
+    private val repository: UsuarioRepository
+) : ViewModel() {
     private val _estado = MutableLiveData(EstadoLogin())
     val estado: LiveData<EstadoLogin> = _estado
 
@@ -31,9 +31,11 @@ class LoginViewModel : ViewModel() {
         viewModelScope.launch {
             delay(1_000.milliseconds)
 
-            _estado.value = if (validador.validar(usuario, contrasena)) {
+            val usuarioAutenticado = repository.autenticar(usuario, contrasena)
+
+            _estado.value = if (usuarioAutenticado != null) {
                 actual.copy(
-                    usuarioActivo = usuario,
+                    usuarioActivo = usuarioAutenticado.nombreUsuario,
                     totalIngresos = actual.totalIngresos + 1,
                     errorCredenciales = null
                 )

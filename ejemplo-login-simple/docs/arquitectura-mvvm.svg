@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" role="img" aria-labelledby="title desc">
+<title id="title">Arquitectura MVVM del login</title><desc id="desc">La vista envía eventos al ViewModel y observa su LiveData. El ViewModel usa UsuarioRepository y la fábrica inyecta UsuarioRepositoryLocal.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#425e79"/></marker></defs>
+<rect width="1000" height="550" rx="16" fill="#f8fafc"/>
+<g fill="#193149" font-family="Segoe UI, Arial, sans-serif">
+<text x="20" y="43" font-size="26" font-weight="700">Arquitectura MVVM del login</text>
+<rect x="20" y="65" width="290" height="387" rx="14" fill="#e7f1ff"/><text x="40" y="96" font-size="17" font-weight="700">Vista · Jetpack Compose</text>
+<rect x="408" y="65" width="230" height="387" rx="14" fill="#e4f4ed"/><text x="428" y="96" font-size="17" font-weight="700">ViewModel</text>
+<rect x="730" y="65" width="250" height="387" rx="14" fill="#fff0d9"/><text x="750" y="96" font-size="17" font-weight="700">Modelo</text>
+<rect x="40" y="114" width="250" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="165" y="138" text-anchor="middle" font-size="15" font-weight="600">MainActivity</text><text x="165" y="158" text-anchor="middle" font-size="12">Inicia la interfaz de Compose</text>
+<rect x="40" y="212" width="250" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="165" y="236" text-anchor="middle" font-size="15" font-weight="600">AppLogin</text><text x="165" y="256" text-anchor="middle" font-size="12">Observa el estado y anima el login</text>
+<rect x="30" y="346" width="131" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="95.5" y="370" text-anchor="middle" font-size="15" font-weight="600">PantallaLogin</text><text x="95.5" y="390" text-anchor="middle" font-size="12">Formulario</text>
+<rect x="169" y="346" width="131" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="234.5" y="370" text-anchor="middle" font-size="15" font-weight="600">PantallaBienvenida</text><text x="234.5" y="390" text-anchor="middle" font-size="12">Saludo y contador</text>
+<rect x="425" y="212" width="196" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="523" y="236" text-anchor="middle" font-size="15" font-weight="600">LoginViewModel</text><text x="523" y="256" text-anchor="middle" font-size="12">ingresar · limpiarError · volverAlLogin</text>
+<rect x="425" y="346" width="196" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="523" y="370" text-anchor="middle" font-size="15" font-weight="600">EstadoLogin</text><text x="523" y="390" text-anchor="middle" font-size="12">Usuario activo, total, carga y error</text>
+<rect x="747" y="212" width="216" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="855" y="236" text-anchor="middle" font-size="15" font-weight="600">UsuarioRepository</text><text x="855" y="256" text-anchor="middle" font-size="12">Interfaz · autenticar(…) → Usuario?</text>
+<rect x="747" y="114" width="216" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="855" y="138" text-anchor="middle" font-size="15" font-weight="600">UsuarioRepositoryLocal</text><text x="855" y="158" text-anchor="middle" font-size="12">Credenciales en memoria</text>
+<rect x="747" y="346" width="216" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="855" y="370" text-anchor="middle" font-size="15" font-weight="600">Usuario</text><text x="855" y="390" text-anchor="middle" font-size="12">nombreUsuario · nombreCompleto</text>
+<rect x="425" y="473" width="196" height="57" rx="8" fill="white" stroke="#9aafc3"/><text x="523" y="497" text-anchor="middle" font-size="15" font-weight="600">loginViewModelFactory</text><text x="523" y="517" text-anchor="middle" font-size="12">En MainActivity.kt</text>
+<path d="M165 171V212" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M165 269V311H95V346" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M165 311H234V346" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M290 226H425" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/><text x="355" y="218" text-anchor="middle" font-size="12">Eventos</text>
+<path d="M425 254H290" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/><text x="355" y="273" text-anchor="middle" font-size="12">LiveData</text>
+<path d="M523 269V346" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/><text x="572" y="308" text-anchor="middle" font-size="12">Publica</text>
+<path d="M621 240H747" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/><text x="684" y="232" text-anchor="middle" font-size="12">Depende de</text>
+<path d="M855 171V212" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/><text x="900" y="196" text-anchor="middle" font-size="12">Implementa</text>
+<path d="M855 269V346" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/><text x="897" y="308" text-anchor="middle" font-size="12">Devuelve</text>
+<path d="M621 501H688V140H747" fill="none" stroke="#425e79" stroke-width="1.5" marker-end="url(#arrow)"/><text x="802" y="509" text-anchor="middle" font-size="12">Crea el repositorio local</text>
+</g></svg>

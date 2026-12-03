@@ -21,6 +21,13 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.loginsimple.model.repository.UsuarioRepositoryLocal
+import com.example.loginsimple.view.PantallaBienvenida
+import com.example.loginsimple.view.PantallaLogin
+import com.example.loginsimple.viewmodel.EstadoLogin
+import com.example.loginsimple.viewmodel.LoginViewModel
 
 
 class MainActivity : ComponentActivity() {
@@ -37,10 +44,16 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private val loginViewModelFactory = viewModelFactory {
+    initializer {
+        LoginViewModel(repository = UsuarioRepositoryLocal())
+    }
+}
+
 @Composable
 fun AppLogin(
     modifier: Modifier = Modifier,
-    loginViewModel: LoginViewModel = viewModel()
+    loginViewModel: LoginViewModel = viewModel(factory = loginViewModelFactory)
 ) {
     val estado by loginViewModel.estado.observeAsState(EstadoLogin())
     val usuario = estado.usuarioActivo

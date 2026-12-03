@@ -1,4 +1,4 @@
-package com.example.loginsimple
+package com.example.loginsimple.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
